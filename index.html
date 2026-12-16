@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/dramabox/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Vertical micro-drama streaming">
+  <meta name="theme-color" content="#0B0B0F">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="DramaBox">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>DramaBox</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0B0B0F; overscroll-behavior: none; }
+    #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #boot i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #23232B;
+      border-top-color: #FF3D5A; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+  <!-- Telegram Mini App API. Must run before the app: it reads the launch
+       data Telegram puts in the URL fragment. -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    // Telegram's launch data lives in the fragment (#tgWebAppData=...), which
+    // the app would otherwise read as a page address. The script above has
+    // already saved it, so clear it.
+    if (location.hash.indexOf('tgWebApp') !== -1) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    window.addEventListener('flutter-first-frame', function () {
+      var boot = document.getElementById('boot');
+      if (boot) boot.remove();
+    });
+  </script>
+</head>
+<body>
+  <div id="boot"><i></i></div>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
